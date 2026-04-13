@@ -1,0 +1,1271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Theater &amp; Ticket Manager</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #0D0D0D;
+    }
+    QToolTip {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+    QLabel {
+        color: #F5F0E8;
+    }
+    QLineEdit {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        padding: 8px 12px;
+    }
+    QLineEdit:focus {
+        border: 1px solid #C8860A;
+    }
+    QCheckBox {
+        color: #F5F0E8;
+        font-family: 'Courier New', monospace;
+        spacing: 8px;
+    }
+    QCheckBox::indicator {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        border: 1px solid #C8860A;
+        background-color: #1E1E1E;
+    }
+    QCheckBox::indicator:checked {
+        background-color: #C8860A;
+    }
+    QComboBox {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        padding: 10px 14px;
+        font-family: 'Georgia', serif;
+        font-size: 13px;
+    }
+    QComboBox:hover {
+        border: 1px solid #C8860A;
+    }
+    QComboBox::drop-down {
+        border: none;
+    }
+    QComboBox::down-arrow {
+        image: none;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid #C8860A;
+        margin-right: 10px;
+    }
+    QComboBox QAbstractItemView {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        selection-background-color: #C8860A;
+        selection-color: #0D0D0D;
+        border: 1px solid #C8860A;
+    }
+    QPushButton {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+    }
+    QPushButton:hover {
+        background-color: #C8860A;
+        color: #0D0D0D;
+    }
+    QPushButton#btnDelete {
+        border-color: #E05A5A;
+        color: #E05A5A;
+    }
+    QPushButton#btnDelete:hover {
+        background-color: #E05A5A;
+        color: #0D0D0D;
+    }
+    QPushButton#btnOpenSeatMap, QPushButton#btnBookSelected {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B87A00, stop:0.5 #C8860A, stop:1 #B87A00);
+        color: #0D0D0D;
+        border: none;
+        font-weight: bold;
+    }
+    QPushButton#btnOpenSeatMap:hover, QPushButton#btnBookSelected:hover {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #D4950F, stop:0.5 #E0A020, stop:1 #D4950F);
+    }
+    QFrame#frameTopBar {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+        border-bottom: 2px solid #C8860A;
+    }
+    QFrame#frameControl, QFrame#frameTicketTable, QFrame#frameButtons {
+        background-color: #141414;
+        border-radius: 8px;
+    }
+    QFrame#frameUserInfo {
+        background-color: #1E1E1E;
+        border: 1px solid #C8860A;
+        border-radius: 20px;
+    }
+    /* Enhanced Table Styling */
+    QTableWidget {
+        background-color: #0D0D0D;
+        alternate-background-color: #141414;
+        color: #F5F0E8;
+        gridline-color: #333330;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        font-family: 'Georgia', serif;
+        font-size: 12px;
+        selection-background-color: #C8860A;
+        selection-color: #0D0D0D;
+    }
+    QTableWidget::item {
+        padding: 10px;
+    }
+    QHeaderView {
+        background-color: #0D0D0D;
+    }
+    QHeaderView::section {
+        background-color: #0D0D0D;
+        color: #C8860A;
+        padding: 10px;
+        border: none;
+        border-right: 1px solid #333330;
+        border-bottom: 2px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    QTableCornerButton::section {
+        background-color: #0D0D0D;
+        border: none;
+        border-bottom: 2px solid #C8860A;
+        border-right: 1px solid #333330;
+    }
+    QScrollBar:vertical {
+        background-color: #1E1E1E;
+        width: 8px;
+        border: none;
+    }
+    QScrollBar::handle:vertical {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-height: 20px;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+        border: none;
+        background: none;
+    }
+    QScrollBar:horizontal {
+        background-color: #1E1E1E;
+        height: 8px;
+        border: none;
+    }
+    QScrollBar::handle:horizontal {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-width: 20px;
+    }
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+        border: none;
+        background: none;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frameTopBar">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>100</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>100</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame#frameTopBar {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+    border-bottom: 2px solid #C8860A;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="topBarLayout">
+       <property name="leftMargin">
+        <number>30</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>30</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <property name="spacing">
+        <number>5</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblFilmStrip">
+         <property name="text">
+          <string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="titleBarLayout">
+         <item>
+          <widget class="QLabel" name="lblTitle">
+           <property name="text">
+            <string>CINESTREAM</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #F5F0E8; font-size: 28px; font-weight: bold; font-family: 'Georgia', 'Times New Roman', serif; letter-spacing: 8px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QFrame" name="frameUserInfo">
+           <property name="styleSheet">
+            <string notr="true">QFrame#frameUserInfo {
+    background-color: #1E1E1E;
+    border: 1px solid #C8860A;
+    border-radius: 20px;
+}</string>
+           </property>
+           <layout class="QHBoxLayout" name="userInfoLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <property name="leftMargin">
+             <number>12</number>
+            </property>
+            <property name="topMargin">
+             <number>5</number>
+            </property>
+            <property name="rightMargin">
+             <number>12</number>
+            </property>
+            <property name="bottomMargin">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblUserIcon">
+              <property name="text">
+               <string>👤</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">color: #C8860A; font-size: 12px;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblLoggedIn">
+              <property name="text">
+               <string>Logged in as: ---</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">color: #F5F0E8; font-size: 10px; font-family: 'Courier New', monospace; font-weight: bold;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblRoleBadge">
+              <property name="text">
+               <string>ADMIN</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">color: #C8860A; font-size: 9px; font-family: 'Courier New', monospace; font-weight: bold; background-color: #2C2C2C; padding: 2px 8px; border-radius: 10px;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnAuditLog">
+           <property name="text">
+            <string>📋 AUDIT LOG</string>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>120</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #C8860A;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #C8860A;
+    color: #0D0D0D;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnLogout">
+           <property name="text">
+            <string>🚪 LOGOUT</string>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>100</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #C8860A;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #C8860A;
+    color: #0D0D0D;
+}</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTagline">
+         <property name="text">
+          <string>◆  YOUR CINEMA. YOUR WORLD.  ◆</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #C8860A; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmStrip2">
+         <property name="text">
+          <string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameControl">
+      <property name="styleSheet">
+       <string notr="true">QFrame#frameControl {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="controlLayout">
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblSectionTitle">
+         <property name="text">
+          <string>BOOKING SECTION</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeft</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #F5F0E8; font-size: 12px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 3px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="lineDivider">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Plain</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="customerScheduleLayout">
+         <item>
+          <widget class="QLabel" name="lblCustomerLabel">
+           <property name="text">
+            <string>CUSTOMER</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="txtCustomerName">
+           <property name="placeholderText">
+            <string>Enter customer name...</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLineEdit {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+}
+QLineEdit:focus {
+    border: 1px solid #C8860A;
+    background-color: #1A1A1A;
+}
+QLineEdit::placeholder {
+    color: #555550;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnLookupCustomer">
+           <property name="text">
+            <string>🔍 LOOKUP</string>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>100</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #C8860A;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #C8860A;
+    color: #0D0D0D;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="chkSenior">
+           <property name="text">
+            <string>SENIOR</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QCheckBox {
+    color: #F5F0E8;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid #C8860A;
+    background-color: #1E1E1E;
+}
+QCheckBox::indicator:checked {
+    background-color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="chkPWD">
+           <property name="text">
+            <string>PWD</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QCheckBox {
+    color: #F5F0E8;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid #C8860A;
+    background-color: #1E1E1E;
+}
+QCheckBox::indicator:checked {
+    background-color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnOpenSeatMap">
+           <property name="text">
+            <string>🎭 SEAT MAP</string>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>120</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B87A00, stop:0.5 #C8860A, stop:1 #B87A00);
+    color: #0D0D0D;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #D4950F, stop:0.5 #E0A020, stop:1 #D4950F);
+}</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="scheduleLayout">
+         <item>
+          <widget class="QLabel" name="lblScheduleLabel">
+           <property name="text">
+            <string>SCHEDULE</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cmbSchedule">
+           <property name="minimumSize">
+            <size>
+             <width>400</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QComboBox {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+}
+QComboBox:hover {
+    border: 1px solid #C8860A;
+}
+QComboBox::drop-down {
+    border: none;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #C8860A;
+    margin-right: 10px;
+}
+QComboBox QAbstractItemView {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    selection-background-color: #C8860A;
+    selection-color: #0D0D0D;
+    border: 1px solid #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblSeatCount">
+           <property name="text">
+            <string>🎬 SEATS: 0/0</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>140</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #C8860A; font-size: 11px; font-family: 'Courier New', monospace; font-weight: bold; padding: 8px; background-color: #1E1E1E; border-radius: 4px; border: 1px solid #C8860A;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameTicketTable">
+      <property name="styleSheet">
+       <string notr="true">QFrame#frameTicketTable {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="ticketTableLayout">
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblTicketManager">
+         <property name="text">
+          <string>🎟️ TICKET MANAGER</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #F5F0E8; font-size: 12px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 3px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="lineDivider2">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Plain</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableTickets">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>350</height>
+          </size>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="showGrid">
+          <bool>true</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QTableWidget {
+    background-color: #0D0D0D;
+    alternate-background-color: #141414;
+    color: #F5F0E8;
+    gridline-color: #333330;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    font-size: 12px;
+    selection-background-color: #C8860A;
+    selection-color: #0D0D0D;
+}
+QTableWidget::item {
+    padding: 10px;
+}
+QTableWidget::item:selected {
+    background-color: #C8860A;
+    color: #0D0D0D;
+}
+QHeaderView::section {
+    background-color: #0D0D0D;
+    color: #C8860A;
+    padding: 10px;
+    border: none;
+    border-right: 1px solid #333330;
+    border-bottom: 2px solid #C8860A;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}</string>
+         </property>
+         <column>
+          <property name="text">
+           <string>ID</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>MOVIE</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>SEAT</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>CUSTOMER</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>PRICE</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameButtons">
+      <property name="styleSheet">
+       <string notr="true">QFrame#frameButtons {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="buttonsLayout">
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="buttonRow1">
+         <item>
+          <widget class="QPushButton" name="btnBookSelected">
+           <property name="text">
+            <string>🎫 BOOK SELECTED SEATS</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>45</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B87A00, stop:0.5 #C8860A, stop:1 #B87A00);
+    color: #0D0D0D;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #D4950F, stop:0.5 #E0A020, stop:1 #D4950F);
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnRefresh">
+           <property name="text">
+            <string>🔄 REFRESH</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>45</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #C8860A;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    background-color: #C8860A;
+    color: #0D0D0D;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnDelete">
+           <property name="text">
+            <string>🗑️ VOID TICKET</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>45</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #E05A5A;
+    border: 1px solid #E05A5A;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    background-color: #E05A5A;
+    color: #0D0D0D;
+}</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="buttonRow2">
+         <item>
+          <widget class="QPushButton" name="btnManageMovies">
+           <property name="text">
+            <string>🎬 MANAGE MOVIES</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnManageSchedules">
+           <property name="text">
+            <string>📅 MANAGE SCHEDULES</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnManageCustomers">
+           <property name="text">
+            <string>👥 MANAGE CUSTOMERS</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSalesReport">
+           <property name="text">
+            <string>📊 SALES REPORT</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnManagePromos">
+           <property name="text">
+            <string>🏷️ PROMO CODES</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="buttonRow3">
+         <item>
+          <widget class="QPushButton" name="btnNowShowing">
+           <property name="text">
+            <string>🎪 NOW SHOWING</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnManageHalls">
+           <property name="text">
+            <string>🏛️ MANAGE HALLS</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnPricing">
+           <property name="text">
+            <string>💰 DYNAMIC PRICING</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnAdminReports">
+           <property name="text">
+            <string>📈 ADMIN REPORTS</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E1E1E;
+    color: #F5F0E8;
+    border: 1px solid #333330;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+QPushButton:hover {
+    border-color: #C8860A;
+    color: #C8860A;
+}</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>

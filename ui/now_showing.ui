@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NowShowing</class>
+ <widget class="QMainWindow" name="NowShowing">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>950</width><height>650</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>800</width><height>600</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Now Showing &amp; Coming Soon</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow { background-color: #0D0D0D; }
+    QToolTip { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; font-family: 'Courier New', monospace; font-size: 10px; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>15</number></property>
+    <property name="topMargin"><number>15</number></property>
+    <property name="rightMargin"><number>15</number></property>
+    <property name="bottomMargin"><number>15</number></property>
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight"><number>60</number></property>
+      <property name="maximumHeight"><number>60</number></property>
+      <property name="styleSheet">
+       <string>QFrame#frameTitle {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+    border-bottom: 2px solid #C8860A;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTitle">
+         <property name="text"><string>🎬 NOW SHOWING &amp; COMING SOON</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>1</horstretch><verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameSearch">
+      <property name="styleSheet"><string>QFrame#frameSearch { background-color: #141414; border-radius: 8px; }</string></property>
+      <layout class="QHBoxLayout" name="searchLayout">
+       <property name="leftMargin"><number>15</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>15</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item><widget class="QLineEdit" name="txtSearch"><property name="placeholderText"><string>🔍 SEARCH MOVIES...</string></property><property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 8px 12px; } QLineEdit:focus { border: 1px solid #C8860A; }</string></property></widget></item>
+       <item>
+        <widget class="QComboBox" name="cmbFormatFilter">
+         <property name="styleSheet"><string>QComboBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; } QComboBox:hover { border: 1px solid #C8860A; } QComboBox::drop-down { border: none; } QComboBox::down-arrow { image: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #C8860A; } QComboBox QAbstractItemView { background-color: #1E1E1E; color: #F5F0E8; selection-background-color: #C8860A; selection-color: #0D0D0D; border: 1px solid #C8860A; }</string></property>
+         <item><property name="text"><string>All Formats</string></property></item>
+         <item><property name="text"><string>2D</string></property></item>
+         <item><property name="text"><string>3D</string></property></item>
+         <item><property name="text"><string>IMAX</string></property></item>
+         <item><property name="text"><string>4DX</string></property></item>
+         <item><property name="text"><string>Dolby</string></property></item>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="styleSheet">
+       <string>
+        QTabWidget::pane { border: 1px solid #333330; background-color: #141414; border-radius: 4px; }
+        QTabBar::tab { background-color: #1E1E1E; color: #3498db; padding: 8px 16px; margin-right: 2px; font-family: 'Courier New', monospace; font-size: 11px; font-weight: bold; border-top-left-radius: 4px; border-top-right-radius: 4px; }
+        QTabBar::tab:selected { background-color: #C8860A; color: #0D0D0D; }
+        QTabBar::tab:hover:!selected { background-color: #2C2C2C; color: #F5F0E8; }
+       </string>
+      </property>
+      <widget class="QWidget" name="tabNowShowing">
+       <attribute name="title"><string>🎬 NOW SHOWING</string></attribute>
+       <layout class="QVBoxLayout" name="nowShowingLayout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>15</number></property>
+        <property name="topMargin"><number>15</number></property>
+        <property name="rightMargin"><number>15</number></property>
+        <property name="bottomMargin"><number>15</number></property>
+        <item>
+         <widget class="QListWidget" name="listNowShowing">
+          <property name="iconSize"><size><width>60</width><height>80</height></size></property>
+          <property name="styleSheet">
+           <string>
+            QListWidget { background-color: #0D0D0D; border: 1px solid #333330; border-radius: 4px; font-family: 'Georgia', serif; font-size: 12px; outline: none; }
+            QListWidget::item { padding: 8px; border-bottom: 1px solid #333330; color: #3498db; }
+            QListWidget::item:selected { background-color: #C8860A; color: #0D0D0D; }
+            QListWidget::item:hover { background-color: #1E1E1E; color: #F5F0E8; }
+           </string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabComingSoon">
+       <attribute name="title"><string>🔜 COMING SOON</string></attribute>
+       <layout class="QVBoxLayout" name="comingSoonLayout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>15</number></property>
+        <property name="topMargin"><number>15</number></property>
+        <property name="rightMargin"><number>15</number></property>
+        <property name="bottomMargin"><number>15</number></property>
+        <item>
+         <widget class="QListWidget" name="listComingSoon">
+          <property name="iconSize"><size><width>60</width><height>80</height></size></property>
+          <property name="styleSheet">
+           <string>
+            QListWidget { background-color: #0D0D0D; border: 1px solid #333330; border-radius: 4px; font-family: 'Georgia', serif; font-size: 12px; outline: none; }
+            QListWidget::item { padding: 8px; border-bottom: 1px solid #333330; color: #3498db; }
+            QListWidget::item:selected { background-color: #C8860A; color: #0D0D0D; }
+            QListWidget::item:hover { background-color: #1E1E1E; color: #F5F0E8; }
+           </string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameButton">
+      <property name="styleSheet"><string>QFrame#frameButton { background-color: #141414; border-radius: 8px; }</string></property>
+      <layout class="QHBoxLayout" name="buttonLayout">
+       <property name="leftMargin"><number>15</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>15</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item><spacer name="buttonSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+       <item><widget class="QPushButton" name="btnViewDetails"><property name="text"><string>🎬 VIEW MOVIE DETAILS</string></property><property name="minimumHeight"><number>40</number></property><property name="styleSheet"><string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 8px 20px; font-family: 'Courier New'; font-weight: bold; letter-spacing: 1px; } QPushButton:hover { background-color: #C8860A; color: #0D0D0D; }</string></property></widget></item>
+       <item><spacer name="buttonSpacer2"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>

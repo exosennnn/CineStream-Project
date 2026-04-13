@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AuditLog</class>
+ <widget class="QMainWindow" name="AuditLog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>500</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>700</width><height>400</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Audit Log</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #0D0D0D;
+    }
+    QToolTip {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+    QLabel {
+        color: #F5F0E8;
+    }
+    QDateEdit {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        padding: 5px;
+    }
+    QDateEdit::drop-down {
+        border: none;
+    }
+    QDateEdit::down-arrow {
+        image: none;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid #C8860A;
+    }
+    QPushButton {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+    }
+    QPushButton:hover {
+        background-color: #C8860A;
+        color: #0D0D0D;
+    }
+    QFrame#frameTitle, QFrame#frameFilter, QFrame#frameTable {
+        background-color: #141414;
+        border-radius: 8px;
+    }
+    QFrame#frameTitle {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+        border-bottom: 2px solid #C8860A;
+    }
+    QTableWidget {
+        background-color: #0D0D0D;
+        alternate-background-color: #141414;
+        color: #F5F0E8;
+        gridline-color: #333330;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        selection-background-color: #C8860A;
+        selection-color: #0D0D0D;
+    }
+    QTableWidget::item {
+        padding: 8px;
+    }
+    QHeaderView {
+        background-color: #0D0D0D;
+    }
+    QHeaderView::section {
+        background-color: #0D0D0D;
+        color: #C8860A;
+        padding: 8px;
+        border: none;
+        border-right: 1px solid #333330;
+        border-bottom: 2px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    QTableCornerButton::section {
+        background-color: #0D0D0D;
+        border: none;
+        border-bottom: 2px solid #C8860A;
+        border-right: 1px solid #333330;
+    }
+    QScrollBar:vertical {
+        background-color: #1E1E1E;
+        width: 8px;
+        border: none;
+    }
+    QScrollBar::handle:vertical {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-height: 20px;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+        border: none;
+        background: none;
+    }
+    QScrollBar:horizontal {
+        background-color: #1E1E1E;
+        height: 8px;
+        border: none;
+    }
+    QScrollBar::handle:horizontal {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-width: 20px;
+    }
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+        border: none;
+        background: none;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>15</number></property>
+    <property name="topMargin"><number>15</number></property>
+    <property name="rightMargin"><number>15</number></property>
+    <property name="bottomMargin"><number>15</number></property>
+
+    <!-- Title with film strip decoration -->
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight"><number>60</number></property>
+      <property name="maximumHeight"><number>60</number></property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTitle">
+         <property name="text"><string>📋 AUDIT LOG</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>1</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Filter Row -->
+    <item>
+     <widget class="QFrame" name="frameFilter">
+      <layout class="QHBoxLayout" name="filterLayout">
+       <property name="leftMargin"><number>15</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>15</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel">
+         <property name="text"><string>FILTER BY DATE:</string></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New'; font-weight: bold; font-size: 10px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDateEdit" name="dateFilter">
+         <property name="displayFormat"><string>yyyy-MM-dd</string></property>
+         <property name="calendarPopup"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnFilter">
+         <property name="text"><string>🔍 FILTER</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnAll">
+         <property name="text"><string>📋 SHOW ALL</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Log Table -->
+    <item>
+     <widget class="QFrame" name="frameTable">
+      <layout class="QVBoxLayout" name="tableLayout">
+       <property name="leftMargin"><number>10</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>10</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QTableWidget" name="tableLog">
+         <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="showGrid"><bool>true</bool></property>
+         <column><property name="text"><string>ID</string></property></column>
+         <column><property name="text"><string>USER</string></property></column>
+         <column><property name="text"><string>ACTION</string></property></column>
+         <column><property name="text"><string>DETAILS</string></property></column>
+         <column><property name="text"><string>TIME</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>

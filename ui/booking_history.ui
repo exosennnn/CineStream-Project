@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BookingHistoryDialog</class>
+ <widget class="QDialog" name="BookingHistoryDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>850</width><height>500</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | My Bookings</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QDialog {
+        background-color: #0D0D0D;
+        border: 2px solid #C8860A;
+    }
+    QLabel {
+        color: #F5F0E8;
+        font-family: 'Georgia', serif;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    QPushButton {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        border-radius: 4px;
+        padding: 8px 20px;
+        font-family: 'Courier New';
+        font-weight: bold;
+    }
+    QPushButton:hover {
+        background-color: #C8860A;
+        color: #0D0D0D;
+    }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="headerLayout">
+     <item>
+      <widget class="QLabel" name="lblIcon">
+       <property name="text"><string>📋</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lblHeaderTitle">
+       <property name="text"><string>My Bookings</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="hs">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0">
+        <size><width>40</width><height>20</height></size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="tableBookings">
+     <property name="styleSheet">
+      <string>
+       QTableWidget {
+           background-color: #141414;
+           color: #F5F0E8;
+           gridline-color: #333330;
+           border: 1px solid #333330;
+           font-family: 'Georgia', serif;
+           outline: none;
+       }
+       QHeaderView::section {
+           background-color: #1a0a00;
+           color: #C8860A;
+           padding: 10px;
+           border: 1px solid #333330;
+           font-weight: bold;
+           font-size: 11px;
+       }
+       QTableWidget::item:selected {
+           background-color: #C8860A;
+           color: #0D0D0D;
+       }
+       QTableCornerButton::section {
+           background-color: #1a0a00;
+           border: none;
+       }
+      </string>
+     </property>
+     <property name="editTriggers"><enum>QAbstractItemView::NoEditTriggers</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+     <column><property name="text"><string>Ticket ID</string></property></column>
+     <column><property name="text"><string>Movie</string></property></column>
+     <column><property name="text"><string>Show Time</string></property></column>
+     <column><property name="text"><string>Seat</string></property></column>
+     <column><property name="text"><string>Price</string></property></column>
+     <column><property name="text"><string>Booked At</string></property></column>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="footerLayout">
+     <item>
+      <spacer name="fs">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0">
+        <size><width>40</width><height>20</height></size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnClose">
+       <property name="text"><string>Close</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+</ui>

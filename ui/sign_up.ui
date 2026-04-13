@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SignupWindow</class>
+ <widget class="QMainWindow" name="SignupWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>460</width><height>680</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>460</width><height>680</height></size>
+  </property>
+  <property name="maximumSize">
+   <size><width>460</width><height>680</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Create Account</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string>QWidget#centralwidget { background-color: #0D0D0D; }</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+
+    <!-- BANNER -->
+    <item>
+     <widget class="QFrame" name="frameBanner">
+      <property name="minimumHeight"><number>140</number></property>
+      <property name="maximumHeight"><number>140</number></property>
+      <property name="styleSheet">
+       <string>QFrame#frameBanner {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+          stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+        border-bottom: 2px solid #C8860A;
+       }</string>
+      </property>
+      <layout class="QVBoxLayout" name="bannerLayout">
+       <property name="leftMargin"><number>30</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>30</number></property>
+       <property name="bottomMargin"><number>14</number></property>
+       <property name="spacing"><number>4</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmStrip">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblLogo">
+         <property name="text"><string>CINESTREAM</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 32px; font-weight: 900; font-family: 'Georgia', 'Times New Roman', serif; letter-spacing: 10px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTagline">
+         <property name="text"><string>◆  JOIN THE EXPERIENCE  ◆</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 10px; font-family: 'Courier New', monospace; letter-spacing: 3px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmStrip2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- FORM -->
+    <item>
+     <widget class="QFrame" name="frameForm">
+      <property name="styleSheet"><string>QFrame#frameForm { background-color: #141414; }</string></property>
+      <layout class="QVBoxLayout" name="formLayout">
+       <property name="leftMargin"><number>50</number></property>
+       <property name="topMargin"><number>20</number></property>
+       <property name="rightMargin"><number>50</number></property>
+       <property name="bottomMargin"><number>20</number></property>
+       <property name="spacing"><number>8</number></property>
+
+       <item>
+        <widget class="QLabel" name="lblCreateAccount">
+         <property name="text"><string>CREATE ACCOUNT</string></property>
+         <property name="alignment"><set>Qt::AlignLeft</set></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 14px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 4px;</string></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QFrame" name="lineDivider">
+         <property name="frameShape"><enum>QFrame::HLine</enum></property>
+         <property name="frameShadow"><enum>QFrame::Plain</enum></property>
+         <property name="styleSheet"><string>color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string></property>
+        </widget>
+       </item>
+
+       <!-- Full Name -->
+       <item>
+        <widget class="QLabel" name="lblFullName">
+         <property name="text"><string>FULL NAME</string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtFullName">
+         <property name="placeholderText"><string>Enter your full name</string></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Email -->
+       <item>
+        <widget class="QLabel" name="lblEmail">
+         <property name="text"><string>EMAIL ADDRESS</string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtEmail">
+         <property name="placeholderText"><string>Enter your email</string></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Username -->
+       <item>
+        <widget class="QLabel" name="lblUsername">
+         <property name="text"><string>USERNAME</string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtUsername">
+         <property name="placeholderText"><string>Choose a username</string></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Password -->
+       <item>
+        <widget class="QLabel" name="lblPassword">
+         <property name="text"><string>PASSWORD</string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtPassword">
+         <property name="placeholderText"><string>Create a password (min. 6 characters)</string></property>
+         <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Confirm Password -->
+       <item>
+        <widget class="QLabel" name="lblConfirmPassword">
+         <property name="text"><string>CONFIRM PASSWORD</string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtConfirmPassword">
+         <property name="placeholderText"><string>Re-enter your password</string></property>
+         <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Contact (optional) -->
+       <item>
+        <widget class="QLabel" name="lblContact">
+         <property name="text"><string>CONTACT NUMBER  <i>(optional)</i></string></property>
+         <property name="styleSheet"><string>color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txtContact">
+         <property name="placeholderText"><string>e.g. 09XXXXXXXXX</string></property>
+         <property name="minimumHeight"><number>40</number></property>
+         <property name="maximumHeight"><number>40</number></property>
+         <property name="styleSheet"><string>QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 10px 14px; font-size: 13px; font-family: 'Georgia', serif; } QLineEdit:focus { border: 1px solid #C8860A; background-color: #1A1A1A; } QLineEdit::placeholder { color: #555550; }</string></property>
+        </widget>
+       </item>
+
+       <!-- Error label -->
+       <item>
+        <widget class="QLabel" name="lblError">
+         <property name="text"><string></string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="minimumHeight"><number>18</number></property>
+         <property name="maximumHeight"><number>36</number></property>
+         <property name="styleSheet"><string>color: #E05A5A; font-size: 10px; font-family: 'Courier New', monospace; letter-spacing: 1px;</string></property>
+        </widget>
+       </item>
+
+       <!-- Sign Up Button -->
+       <item>
+        <widget class="QPushButton" name="btnSignup">
+         <property name="text"><string>★  CREATE ACCOUNT</string></property>
+         <property name="minimumHeight"><number>44</number></property>
+         <property name="maximumHeight"><number>44</number></property>
+         <property name="styleSheet"><string>QPushButton { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B87A00, stop:0.5 #C8860A, stop:1 #B87A00); color: #0D0D0D; font-size: 12px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 4px; border: none; border-radius: 4px; } QPushButton:hover { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #D4950F, stop:0.5 #E0A020, stop:1 #D4950F); color: #0A0A0A; } QPushButton:pressed { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #8A5C00, stop:0.5 #A06800, stop:1 #8A5C00); }</string></property>
+        </widget>
+       </item>
+
+       <!-- Back to Login -->
+       <item>
+        <widget class="QPushButton" name="btnBackToLogin">
+         <property name="text"><string>← Already have an account? Sign In</string></property>
+         <property name="flat"><bool>true</bool></property>
+         <property name="styleSheet"><string>QPushButton { background-color: transparent; color: #888880; font-size: 9px; font-family: 'Courier New', monospace; letter-spacing: 1px; text-decoration: underline; border: none; } QPushButton:hover { color: #C8860A; }</string></property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <!-- FOOTER -->
+    <item>
+     <widget class="QLabel" name="lblFooter">
+      <property name="text"><string>© CINESTREAM  ·  ALL RIGHTS RESERVED</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+      <property name="minimumHeight"><number>30</number></property>
+      <property name="maximumHeight"><number>30</number></property>
+      <property name="styleSheet"><string>background-color: #0D0D0D; color: #333330; font-size: 8px; font-family: 'Courier New', monospace; letter-spacing: 2px; padding: 8px;</string></property>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>

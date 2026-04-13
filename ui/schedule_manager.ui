@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ScheduleManager</class>
+ <widget class="QMainWindow" name="ScheduleManager">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Schedule Manager</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #0D0D0D;
+    }
+    QToolTip {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight">
+       <number>60</number>
+      </property>
+      <property name="maximumHeight">
+       <number>60</number>
+      </property>
+      <property name="styleSheet">
+       <string>QFrame#frameTitle {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+    border-bottom: 2px solid #C8860A;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text">
+          <string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string>
+         </property>
+         <property name="styleSheet">
+          <string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTitle">
+         <property name="text">
+          <string>🗓️ SCHEDULE MANAGER</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>1</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="styleSheet">
+          <string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text">
+          <string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string>
+         </property>
+         <property name="styleSheet">
+          <string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="frameForm">
+        <property name="minimumWidth">
+         <number>300</number>
+        </property>
+        <property name="maximumWidth">
+         <number>350</number>
+        </property>
+        <property name="styleSheet">
+         <string>QFrame#frameForm {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="formLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>ADD / EDIT SCHEDULE</string>
+           </property>
+           <property name="styleSheet">
+            <string>color: #C8860A; font-size: 12px; font-weight: bold; font-family: 'Courier New'; letter-spacing: 2px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="lineDivider">
+           <property name="styleSheet">
+            <string>color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>SELECT MOVIE:</string>
+           </property>
+           <property name="styleSheet">
+            <string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cmbMovie">
+           <property name="styleSheet">
+            <string>QComboBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; }</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>SHOW DATE &amp; TIME:</string>
+           </property>
+           <property name="styleSheet">
+            <string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="dtShowTime">
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+           <property name="styleSheet">
+            <string>QDateTimeEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; }</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>HALL:</string>
+           </property>
+           <property name="styleSheet">
+            <string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cmbHall">
+           <property name="styleSheet">
+            <string>QComboBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; }</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblStatus">
+           <property name="styleSheet">
+            <string>color: #27ae60; font-family: 'Courier New';</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="buttonRow">
+           <item>
+            <widget class="QPushButton" name="btnSave">
+             <property name="text">
+              <string>💾 SAVE SCHEDULE</string>
+             </property>
+             <property name="styleSheet">
+              <string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 8px; font-family: 'Courier New'; font-weight: bold; }</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnClear">
+             <property name="text">
+              <string>🔄 CLEAR</string>
+             </property>
+             <property name="styleSheet">
+              <string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 8px; font-family: 'Courier New'; font-weight: bold; }</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDelete">
+             <property name="text">
+              <string>🗑️ DELETE</string>
+             </property>
+             <property name="styleSheet">
+              <string>QPushButton { background-color: #1E1E1E; color: #E05A5A; border: 1px solid #E05A5A; border-radius: 4px; padding: 8px; font-family: 'Courier New'; font-weight: bold; }</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameTable">
+        <property name="styleSheet">
+         <string>QFrame#frameTable {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="tableLayout">
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>SCHEDULE LIST</string>
+           </property>
+           <property name="styleSheet">
+            <string>color: #C8860A; font-size: 12px; font-weight: bold; font-family: 'Courier New'; letter-spacing: 2px;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tableSchedules">
+           <attribute name="verticalHeaderVisible">
+            <bool>false</bool>
+           </attribute>
+           <property name="styleSheet">
+            <string>QTableWidget { background-color: #0D0D0D; color: #F5F0E8; gridline-color: #333330; border: 1px solid #333330; }
+QHeaderView::section { background-color: #1a0a00; color: #C8860A; border: 1px solid #333330; font-family: 'Courier New'; font-weight: bold; padding: 4px; }
+QTableCornerButton::section { background-color: #1a0a00; border: 1px solid #333330; }</string>
+           </property>
+           <column>
+            <property name="text">
+             <string>ID</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>MOVIE</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>SHOW TIME</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>HALL</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

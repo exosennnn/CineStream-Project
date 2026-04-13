@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MovieDetails</class>
+ <widget class="QMainWindow" name="MovieDetails">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>900</width><height>650</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>850</width><height>600</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Movie Details</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #0D0D0D;
+    }
+    QToolTip {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+    QLabel {
+        color: #F5F0E8;
+    }
+    QTextEdit {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #333330;
+        border-radius: 4px;
+    }
+    QTableWidget {
+        background-color: #0D0D0D;
+        alternate-background-color: #141414;
+        color: #F5F0E8;
+        gridline-color: #333330;
+        border: 1px solid #333330;
+        border-radius: 4px;
+        selection-background-color: #C8860A;
+        selection-color: #0D0D0D;
+    }
+    QTableWidget::item {
+        padding: 8px;
+    }
+    QHeaderView {
+        background-color: #0D0D0D;
+    }
+    QHeaderView::section {
+        background-color: #0D0D0D;
+        color: #C8860A;
+        padding: 8px;
+        border: none;
+        border-right: 1px solid #333330;
+        border-bottom: 2px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    QTableCornerButton::section {
+        background-color: #0D0D0D;
+        border: none;
+        border-bottom: 2px solid #C8860A;
+        border-right: 1px solid #333330;
+    }
+    QPushButton {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+    }
+    QPushButton:hover {
+        background-color: #C8860A;
+        color: #0D0D0D;
+    }
+    QFrame#framePoster, QFrame#frameDetails, QFrame#frameTitle {
+        background-color: #141414;
+        border: 1px solid #333330;
+        border-radius: 8px;
+    }
+    QFrame#frameTitle {
+        background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+        border-bottom: 2px solid #C8860A;
+    }
+    QScrollBar:vertical {
+        background-color: #1E1E1E;
+        width: 8px;
+        border: none;
+    }
+    QScrollBar::handle:vertical {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-height: 20px;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+        border: none;
+        background: none;
+    }
+    QScrollBar:horizontal {
+        background-color: #1E1E1E;
+        height: 8px;
+        border: none;
+    }
+    QScrollBar::handle:horizontal {
+        background-color: #C8860A;
+        border-radius: 4px;
+        min-width: 20px;
+    }
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+        border: none;
+        background: none;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>15</number></property>
+    <property name="topMargin"><number>15</number></property>
+    <property name="rightMargin"><number>15</number></property>
+    <property name="bottomMargin"><number>15</number></property>
+
+    <!-- Top Title Bar with Film Strip -->
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight"><number>60</number></property>
+      <property name="maximumHeight"><number>60</number></property>
+      <property name="styleSheet">
+       <string>QFrame#frameTitle {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+    border-bottom: 2px solid #C8860A;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTitleMain">
+         <property name="text"><string>🎬 MOVIE DETAILS</string></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Main Content Area (split into left poster and right details) -->
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing"><number>15</number></property>
+
+      <!-- LEFT: Poster + Info Panel -->
+      <item>
+       <widget class="QFrame" name="framePoster">
+        <property name="styleSheet">
+         <string>QFrame#framePoster {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="posterLayout">
+         <property name="leftMargin"><number>15</number></property>
+         <property name="topMargin"><number>15</number></property>
+         <property name="rightMargin"><number>15</number></property>
+         <property name="bottomMargin"><number>15</number></property>
+         <property name="spacing"><number>10</number></property>
+
+         <item>
+          <widget class="QLabel" name="lblPoster">
+           <property name="text"><string>🎬</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="minimumSize">
+            <size><width>200</width><height>280</height></size>
+           </property>
+           <property name="styleSheet">
+            <string>background-color: #1E1E1E; color: #C8860A; font-size: 48pt; border-radius: 8px; border: 1px solid #333330;</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QPushButton" name="btnUploadPoster">
+           <property name="text"><string>📁 UPLOAD POSTER</string></property>
+           <property name="styleSheet"><string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 6px 12px; font-family: 'Courier New'; font-weight: bold; } QPushButton:hover { background-color: #C8860A; color: #0D0D0D; }</string></property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel" name="lblAgeRating">
+           <property name="text"><string>G</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet">
+            <string>background-color: #27ae60; color: #FFFFFF; font-size: 14pt; font-weight: bold; border-radius: 6px; padding: 4px;</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel" name="lblFormat">
+           <property name="text"><string>2D</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet">
+            <string>background-color: #2980b9; color: #FFFFFF; font-size: 11pt; font-weight: bold; border-radius: 4px; padding: 2px;</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel" name="lblStatus">
+           <property name="text"><string>NOW SHOWING</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet">
+            <string>background-color: #e74c3c; color: #FFFFFF; font-size: 10pt; font-weight: bold; border-radius: 4px; padding: 2px;</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <spacer name="posterSpacer">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+          </spacer>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <!-- RIGHT: Details Panel -->
+      <item>
+       <widget class="QFrame" name="frameDetails">
+        <property name="styleSheet">
+         <string>QFrame#frameDetails {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="detailsLayout">
+         <property name="leftMargin"><number>15</number></property>
+         <property name="topMargin"><number>15</number></property>
+         <property name="rightMargin"><number>15</number></property>
+         <property name="bottomMargin"><number>15</number></property>
+         <property name="spacing"><number>10</number></property>
+
+         <item>
+          <widget class="QLabel" name="lblTitle">
+           <property name="text"><string>Movie Title</string></property>
+           <property name="styleSheet"><string>color: #F5F0E8; font-size: 18pt; font-weight: bold; font-family: 'Georgia', serif;</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+
+         <item>
+          <layout class="QHBoxLayout" name="infoRow1">
+           <item>
+            <widget class="QLabel" name="lblGenre">
+             <property name="text"><string>Genre: ---</string></property>
+             <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New';</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblDuration">
+             <property name="text"><string>Duration: --- mins</string></property>
+             <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New';</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblReleaseDate">
+             <property name="text"><string>Release: ---</string></property>
+             <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New';</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+
+         <item>
+          <widget class="QLabel" name="lblDirector">
+           <property name="text"><string>Director: ---</string></property>
+           <property name="styleSheet"><string>color: #888880; font-family: 'Courier New';</string></property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel" name="lblCast">
+           <property name="text"><string>Cast: ---</string></property>
+           <property name="styleSheet"><string>color: #888880; font-family: 'Courier New';</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text"><string>SYNOPSIS:</string></property>
+           <property name="styleSheet"><string>color: #C8860A; font-family: 'Courier New'; font-weight: bold; font-size: 10px; letter-spacing: 1px;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="txtSynopsis">
+           <property name="readOnly"><bool>true</bool></property>
+           <property name="styleSheet">
+            <string>QTextEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; }</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QPushButton" name="btnTrailer">
+           <property name="text"><string>▶️ WATCH TRAILER</string></property>
+           <property name="styleSheet"><string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 6px 12px; font-family: 'Courier New'; font-weight: bold; } QPushButton:hover { background-color: #C8860A; color: #0D0D0D; }</string></property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text"><string>AVAILABLE SCHEDULES:</string></property>
+           <property name="styleSheet"><string>color: #C8860A; font-family: 'Courier New'; font-weight: bold; font-size: 10px; letter-spacing: 1px;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tableSchedules">
+           <property name="alternatingRowColors"><bool>true</bool></property>
+           <property name="showGrid"><bool>true</bool></property>
+           <property name="styleSheet">
+            <string>
+             QTableWidget {
+                 background-color: #0D0D0D;
+                 alternate-background-color: #141414;
+                 color: #F5F0E8;
+                 gridline-color: #333330;
+                 border: 1px solid #333330;
+                 border-radius: 4px;
+                 font-family: 'Georgia', serif;
+                 font-size: 12px;
+                 selection-background-color: #C8860A;
+                 selection-color: #0D0D0D;
+             }
+             QTableWidget::item {
+                 padding: 8px;
+             }
+             QHeaderView {
+                 background-color: #0D0D0D;
+             }
+             QHeaderView::section {
+                 background-color: #0D0D0D;
+                 color: #C8860A;
+                 padding: 8px;
+                 border: none;
+                 border-right: 1px solid #333330;
+                 border-bottom: 2px solid #C8860A;
+                 font-family: 'Courier New', monospace;
+                 font-size: 11px;
+                 font-weight: bold;
+                 letter-spacing: 1px;
+             }
+             QTableCornerButton::section {
+                 background-color: #0D0D0D;
+                 border: none;
+                 border-bottom: 2px solid #C8860A;
+                 border-right: 1px solid #333330;
+             }
+            </string>
+           </property>
+           <column><property name="text"><string>SHOW TIME</string></property></column>
+           <column><property name="text"><string>HALL</string></property></column>
+           <column><property name="text"><string>AVAILABLE SEATS</string></property></column>
+           <column><property name="text"><string>FORMAT</string></property></column>
+          </widget>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+     </layout>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CustomerProfile</class>
+ <widget class="QMainWindow" name="CustomerProfile">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>850</width><height>650</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>800</width><height>600</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Customer Profile</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #0D0D0D;
+    }
+    QToolTip {
+        background-color: #1E1E1E;
+        color: #F5F0E8;
+        border: 1px solid #C8860A;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>15</number></property>
+    <property name="topMargin"><number>15</number></property>
+    <property name="rightMargin"><number>15</number></property>
+    <property name="bottomMargin"><number>15</number></property>
+
+    <!-- Top Title Bar with Film Strip -->
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight"><number>60</number></property>
+      <property name="maximumHeight"><number>60</number></property>
+      <property name="styleSheet">
+       <string>QFrame#frameTitle {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d);
+    border-bottom: 2px solid #C8860A;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblName">
+         <property name="text"><string>👤 CUSTOMER PROFILE</string></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblPoints">
+         <property name="text"><string>⭐ POINTS: 0</string></property>
+         <property name="styleSheet"><string>color: #f39c12; font-size: 14px; font-weight: bold; font-family: 'Courier New';</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Stats Row -->
+    <item>
+     <widget class="QFrame" name="frameStats">
+      <property name="styleSheet">
+       <string>QFrame#frameStats {
+    background-color: #141414;
+    border-radius: 8px;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="statsLayout">
+       <property name="leftMargin"><number>15</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>15</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item>
+        <widget class="QLabel" name="lblTotalSpent">
+         <property name="text"><string>💰 TOTAL SPENT: ₱0.00</string></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New'; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblMemberSince">
+         <property name="text"><string>📅 MEMBER SINCE: ---</string></property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New';</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTier">
+         <property name="text"><string>🏆 TIER: BRONZE</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-family: 'Courier New'; font-weight: bold;</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="statsSpacer">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Tabs -->
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="styleSheet">
+       <string>
+        QTabWidget::pane {
+            border: 1px solid #333330;
+            background-color: #141414;
+            border-radius: 4px;
+        }
+        QTabBar::tab {
+            background-color: #1E1E1E;
+            color: #F5F0E8;
+            padding: 8px 16px;
+            margin-right: 2px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+        QTabBar::tab:selected {
+            background-color: #C8860A;
+            color: #0D0D0D;
+        }
+        QTabBar::tab:hover:!selected {
+            background-color: #2C2C2C;
+        }
+       </string>
+      </property>
+
+      <!-- Booking History Tab -->
+      <widget class="QWidget" name="tabHistory">
+       <attribute name="title"><string>📋 BOOKING HISTORY</string></attribute>
+       <layout class="QVBoxLayout" name="historyLayout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>15</number></property>
+        <property name="topMargin"><number>15</number></property>
+        <property name="rightMargin"><number>15</number></property>
+        <property name="bottomMargin"><number>15</number></property>
+        <item>
+         <widget class="QTableWidget" name="tableHistory">
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="showGrid"><bool>true</bool></property>
+          <property name="styleSheet">
+           <string>
+            QTableWidget {
+                background-color: #0D0D0D;
+                alternate-background-color: #141414;
+                color: #F5F0E8;
+                gridline-color: #333330;
+                border: 1px solid #333330;
+                border-radius: 4px;
+                font-family: 'Georgia', serif;
+                font-size: 12px;
+                selection-background-color: #C8860A;
+                selection-color: #0D0D0D;
+            }
+            QTableWidget::item {
+                padding: 8px;
+            }
+            QHeaderView::section {
+                background-color: #0D0D0D;
+                color: #C8860A;
+                padding: 8px;
+                border: none;
+                border-right: 1px solid #333330;
+                border-bottom: 2px solid #C8860A;
+                font-family: 'Courier New', monospace;
+                font-size: 11px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+           </string>
+          </property>
+          <column><property name="text"><string>TICKET ID</string></property></column>
+          <column><property name="text"><string>MOVIE</string></property></column>
+          <column><property name="text"><string>SHOW TIME</string></property></column>
+          <column><property name="text"><string>SEAT</string></property></column>
+          <column><property name="text"><string>PRICE</string></property></column>
+          <column><property name="text"><string>PAYMENT</string></property></column>
+          <column><property name="text"><string>DATE</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- Loyalty Points Tab -->
+      <widget class="QWidget" name="tabLoyalty">
+       <attribute name="title"><string>⭐ LOYALTY POINTS</string></attribute>
+       <layout class="QVBoxLayout" name="loyaltyLayout">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>15</number></property>
+        <property name="topMargin"><number>15</number></property>
+        <property name="rightMargin"><number>15</number></property>
+        <property name="bottomMargin"><number>15</number></property>
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QLabel" name="lblPointsBalance">
+            <property name="text"><string>CURRENT BALANCE: 0 PTS</string></property>
+            <property name="styleSheet"><string>color: #f39c12; font-size: 14px; font-weight: bold; font-family: 'Courier New';</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblNextTier">
+            <property name="text"><string>NEXT TIER: ---</string></property>
+            <property name="styleSheet"><string>color: #888880; font-family: 'Courier New';</string></property>
+            <property name="alignment"><set>Qt::AlignRight</set></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QProgressBar" name="progressTier">
+          <property name="value"><number>0</number></property>
+          <property name="styleSheet">
+           <string>
+            QProgressBar {
+                border: 1px solid #333330;
+                border-radius: 4px;
+                background-color: #1E1E1E;
+                text-align: center;
+                color: #F5F0E8;
+                font-family: 'Courier New';
+            }
+            QProgressBar::chunk {
+                background-color: #C8860A;
+                border-radius: 3px;
+            }
+           </string>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QTableWidget" name="tableLoyalty">
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="showGrid"><bool>true</bool></property>
+          <property name="styleSheet">
+           <string>
+            QTableWidget {
+                background-color: #0D0D0D;
+                alternate-background-color: #141414;
+                color: #F5F0E8;
+                gridline-color: #333330;
+                border: 1px solid #333330;
+                border-radius: 4px;
+                font-family: 'Georgia', serif;
+                font-size: 12px;
+                selection-background-color: #C8860A;
+                selection-color: #0D0D0D;
+            }
+            QTableWidget::item {
+                padding: 8px;
+            }
+            QHeaderView::section {
+                background-color: #0D0D0D;
+                color: #C8860A;
+                padding: 8px;
+                border: none;
+                border-right: 1px solid #333330;
+                border-bottom: 2px solid #C8860A;
+                font-family: 'Courier New', monospace;
+                font-size: 11px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+           </string>
+          </property>
+          <column><property name="text"><string>POINTS</string></property></column>
+          <column><property name="text"><string>REASON</string></property></column>
+          <column><property name="text"><string>DATE</string></property></column>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item>
+           <widget class="QLabel">
+            <property name="text"><string>REDEEM POINTS:</string></property>
+            <property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New';</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spinRedeem">
+            <property name="maximum"><number>99999</number></property>
+            <property name="minimum"><number>0</number></property>
+            <property name="styleSheet"><string>QSpinBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; } QSpinBox::up-button, QSpinBox::down-button { border: none; background-color: #2C2C2C; } QSpinBox::up-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 4px solid #C8860A; } QSpinBox::down-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid #C8860A; }</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRedeem">
+            <property name="text"><string>🎁 REDEEM (100PTS = ₱10)</string></property>
+            <property name="styleSheet"><string>QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 6px 12px; font-family: 'Courier New'; font-weight: bold; } QPushButton:hover { background-color: #C8860A; color: #0D0D0D; }</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="redeemSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>

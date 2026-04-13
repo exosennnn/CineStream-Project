@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HallManager</class>
+ <widget class="QMainWindow" name="HallManager">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>550</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>750</width><height>500</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>CineStream | Hall Manager</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow { background-color: #0D0D0D; }
+    QToolTip { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; font-family: 'Courier New', monospace; font-size: 10px; }
+    QLabel { color: #F5F0E8; }
+    QLineEdit { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 8px 12px; }
+    QLineEdit:focus { border: 1px solid #C8860A; }
+    QSpinBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; }
+    QSpinBox::up-button, QSpinBox::down-button { border: none; background-color: #2C2C2C; }
+    QSpinBox::up-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 4px solid #C8860A; }
+    QSpinBox::down-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid #C8860A; }
+    QComboBox { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #333330; border-radius: 4px; padding: 5px; }
+    QComboBox:hover { border: 1px solid #C8860A; }
+    QComboBox::drop-down { border: none; }
+    QComboBox::down-arrow { image: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #C8860A; }
+    QComboBox QAbstractItemView { background-color: #1E1E1E; color: #F5F0E8; selection-background-color: #C8860A; selection-color: #0D0D0D; border: 1px solid #C8860A; }
+    QCheckBox { color: #F5F0E8; font-family: 'Courier New', monospace; spacing: 8px; }
+    QCheckBox::indicator { width: 16px; height: 16px; border-radius: 3px; border: 1px solid #C8860A; background-color: #1E1E1E; }
+    QCheckBox::indicator:checked { background-color: #C8860A; }
+    QPushButton { background-color: #1E1E1E; color: #F5F0E8; border: 1px solid #C8860A; border-radius: 4px; padding: 6px 12px; font-family: 'Courier New', monospace; font-weight: bold; }
+    QPushButton:hover { background-color: #C8860A; color: #0D0D0D; }
+    QPushButton#btnDelete { border-color: #E05A5A; color: #E05A5A; }
+    QPushButton#btnDelete:hover { background-color: #E05A5A; color: #0D0D0D; }
+    QFrame#frameForm, QFrame#frameTable, QFrame#frameTitle { background-color: #141414; border-radius: 8px; }
+    QFrame#frameTitle { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a0a00, stop:0.4 #2c1a00, stop:0.7 #1a0000, stop:1 #0d0d0d); border-bottom: 2px solid #C8860A; }
+    QTableWidget { background-color: #0D0D0D; alternate-background-color: #141414; color: #F5F0E8; gridline-color: #333330; border: 1px solid #333330; border-radius: 4px; selection-background-color: #C8860A; selection-color: #0D0D0D; }
+    QTableWidget::item { padding: 8px; }
+    QHeaderView { background-color: #0D0D0D; }
+    QHeaderView::section { background-color: #0D0D0D; color: #C8860A; padding: 8px; border: none; border-right: 1px solid #333330; border-bottom: 2px solid #C8860A; font-family: 'Courier New', monospace; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+    QTableCornerButton::section { background-color: #0D0D0D; border: none; border-bottom: 2px solid #C8860A; border-right: 1px solid #333330; }
+    QScrollBar:vertical { background-color: #1E1E1E; width: 8px; border: none; }
+    QScrollBar::handle:vertical { background-color: #C8860A; border-radius: 4px; min-height: 20px; }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { border: none; background: none; }
+    QScrollBar:horizontal { background-color: #1E1E1E; height: 8px; border: none; }
+    QScrollBar::handle:horizontal { background-color: #C8860A; border-radius: 4px; min-width: 20px; }
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { border: none; background: none; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>15</number></property>
+    <property name="topMargin"><number>15</number></property>
+    <property name="rightMargin"><number>15</number></property>
+    <property name="bottomMargin"><number>15</number></property>
+    <item>
+     <widget class="QFrame" name="frameTitle">
+      <property name="minimumHeight"><number>60</number></property>
+      <property name="maximumHeight"><number>60</number></property>
+      <layout class="QHBoxLayout" name="titleLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTitle">
+         <property name="text"><string>🏛️ HALL MANAGER</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>1</horstretch><verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="styleSheet"><string>color: #F5F0E8; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFilmIcon2">
+         <property name="text"><string>▐ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ▌</string></property>
+         <property name="styleSheet"><string>color: #C8860A; font-size: 8px; font-family: 'Courier New', monospace;</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing"><number>15</number></property>
+      <item>
+       <widget class="QFrame" name="frameForm">
+        <layout class="QVBoxLayout" name="formLayout">
+         <property name="leftMargin"><number>15</number></property>
+         <property name="topMargin"><number>15</number></property>
+         <property name="rightMargin"><number>15</number></property>
+         <property name="bottomMargin"><number>15</number></property>
+         <property name="spacing"><number>10</number></property>
+         <item><widget class="QLabel"><property name="text"><string>ADD / EDIT HALL</string></property><property name="styleSheet"><string>color: #C8860A; font-size: 12px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property></widget></item>
+         <item>
+          <widget class="QFrame" name="lineDivider">
+           <property name="frameShape"><enum>QFrame::HLine</enum></property>
+           <property name="frameShadow"><enum>QFrame::Plain</enum></property>
+           <property name="styleSheet"><string>color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string></property>
+          </widget>
+         </item>
+         <item><widget class="QLabel"><property name="text"><string>HALL NAME:</string></property><property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string></property></widget></item>
+         <item><widget class="QLineEdit" name="txtName"><property name="placeholderText"><string>e.g. Hall 1, IMAX Hall...</string></property></widget></item>
+         <item><widget class="QLabel"><property name="text"><string>CAPACITY:</string></property><property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string></property></widget></item>
+         <item><widget class="QSpinBox" name="spinCapacity"><property name="minimum"><number>1</number></property><property name="maximum"><number>500</number></property><property name="value"><number>50</number></property></widget></item>
+         <item><widget class="QLabel"><property name="text"><string>HALL TYPE:</string></property><property name="styleSheet"><string>color: #F5F0E8; font-family: 'Courier New'; font-size: 10px; font-weight: bold;</string></property></widget></item>
+         <item>
+          <widget class="QComboBox" name="cmbType">
+           <item><property name="text"><string>regular</string></property></item>
+           <item><property name="text"><string>imax</string></property></item>
+           <item><property name="text"><string>4dx</string></property></item>
+           <item><property name="text"><string>dolby</string></property></item>
+          </widget>
+         </item>
+         <item><widget class="QCheckBox" name="chkActive"><property name="text"><string>ACTIVE</string></property><property name="checked"><bool>true</bool></property></widget></item>
+         <item><widget class="QLabel" name="lblStatus"><property name="text"><string></string></property><property name="styleSheet"><string>color: #27ae60; font-family: 'Courier New';</string></property></widget></item>
+         <item>
+          <layout class="QHBoxLayout" name="buttonRow">
+           <item><widget class="QPushButton" name="btnSave"><property name="text"><string>💾 SAVE</string></property></widget></item>
+           <item><widget class="QPushButton" name="btnClear"><property name="text"><string>🔄 CLEAR</string></property></widget></item>
+           <item><widget class="QPushButton" name="btnDelete"><property name="text"><string>🗑️ DELETE</string></property></widget></item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameTable">
+        <layout class="QVBoxLayout" name="tableLayout">
+         <property name="leftMargin"><number>10</number></property>
+         <property name="topMargin"><number>10</number></property>
+         <property name="rightMargin"><number>10</number></property>
+         <property name="bottomMargin"><number>10</number></property>
+         <item><widget class="QLabel"><property name="text"><string>CINEMA HALLS</string></property><property name="styleSheet"><string>color: #C8860A; font-size: 12px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 2px;</string></property></widget></item>
+         <item>
+          <widget class="QFrame" name="lineDivider2">
+           <property name="frameShape"><enum>QFrame::HLine</enum></property>
+           <property name="frameShadow"><enum>QFrame::Plain</enum></property>
+           <property name="styleSheet"><string>color: #C8860A; background-color: #C8860A; border: none; max-height: 1px;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tableHalls">
+           <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+           <property name="alternatingRowColors"><bool>true</bool></property>
+           <property name="showGrid"><bool>true</bool></property>
+           <column><property name="text"><string>ID</string></property></column>
+           <column><property name="text"><string>NAME</string></property></column>
+           <column><property name="text"><string>CAPACITY</string></property></column>
+           <column><property name="text"><string>TYPE</string></property></column>
+           <column><property name="text"><string>ACTIVE</string></property></column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>
